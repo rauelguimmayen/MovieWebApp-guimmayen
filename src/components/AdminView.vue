@@ -69,38 +69,48 @@
         </div>
       </div>
     </div>
-    <div class="table-responsive">
-      <table class="table table-striped table-bordered align-middle">
-        <thead>
-          <tr>
-            <th class="text-nowrap">ID</th>
-            <th class="text-nowrap">Title</th>
-            <th class="text-nowrap">Director</th>
-            <th class="text-nowrap">Year</th>
-            <th>Description</th>
-            <th class="text-nowrap">Genre</th>
-            <th colspan="2" class="text-nowrap">Actions</th>
-          </tr>
-        </thead>
 
-        <tbody>
-          <tr id="adminmovietable" v-for="movie in moviesData" :key="movie._id">
-            <td class="text-nowrap">{{ movie._id }}</td>
-            <td>{{ movie.title }}</td>
-            <td>{{ movie.director }}</td>
-            <td class="text-nowrap">{{ movie.year }}</td>
-            <td style="min-width: 220px">{{ movie.description }}</td>
-            <td class="text-nowrap">{{ movie.genre }}</td>
-            <td class="text-nowrap">
-              <button class="btn btn-primary btn-sm" @click="openEditModal(movie)">Edit</button>
-            </td>
-            <td class="text-nowrap">
-              <button class="btn btn-danger btn-sm" @click="confirmDelete(movie)">Delete</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <table class="table table-striped border admin-movie-table">
+      <colgroup>
+        <col class="col-id" />
+        <col class="col-title" />
+        <col class="col-director" />
+        <col class="col-year" />
+        <col class="col-description" />
+        <col class="col-genre" />
+        <col class="col-action" />
+        <col class="col-action" />
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Director</th>
+          <th>Year</th>
+          <th>Description</th>
+          <th>Genre</th>
+          <th class="text-center" colspan="2">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr id="adminmovietable" v-for="movie in moviesData" :key="movie._id">
+          <td>{{ movie._id }}</td>
+          <td>{{ movie.title }}</td>
+          <td>{{ movie.director }}</td>
+          <td>{{ movie.year }}</td>
+          <td>{{ movie.description }}</td>
+          <td>{{ movie.genre }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" @click="openEditModal(movie)">Edit</button>
+          </td>
+          <td>
+            <button class="btn btn-danger btn-sm" @click="confirmDelete(movie)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
     </div>
 </template>
 
@@ -153,3 +163,51 @@
 
 
 </script>
+<style scoped>
+.admin-movie-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.admin-movie-table th,
+.admin-movie-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: middle;
+}
+
+.col-id {
+  width: 20%;
+}
+
+.col-title {
+  width: 13%;
+}
+
+.col-director {
+  width: 12%;
+}
+
+.col-year {
+  width: 6%;
+}
+
+.col-description {
+  width: 25%;
+}
+
+.col-genre {
+  width: 15%;
+}
+
+.col-action {
+  width: 10%;
+}
+
+.admin-movie-table .btn {
+  width: 100%;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+}
+</style>
