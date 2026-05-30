@@ -65,29 +65,116 @@ onBeforeMount(() => {
     }
 });
 </script>
+
 <template>
+  <div class="auth-page">
+    <div class="auth-glow"></div>
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 70px); padding-top: 70px;">
+      <div class="auth-card">
 
-    <div class="container-fluid">
-        <h1 class="my-5 pt-3 text-primary text-center">Login Page</h1>
-        <div class="row d-flex justify-content-center">
-            <div id="loginpage" class="col-md-5 border border rounded-3 mx-auto p-5">
-            <form v-on:submit.prevent="handleSubmit">
-                <div class="mb-3">
-                    <label for="userEmail" class="form-label">Email address</label>
-                    <input type="text" class="form-control" id="userEmail" placeholder="Enter email" v-model="email" />
-                </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" placeholder="Password" v-model="password">
-                </div>
-                <div class="d-grid mt-5">
-                    <button type="submit" class="btn btn-primary btn-block" v-if="isEnabled">Login</button>
-                    <button type="submit" class="btn btn-danger btn-block" disabled v-else>Login</button>
-                </div>
-            </form>
-            </div>
-         </div>   
+        <div class="auth-logo mb-4">🎬</div>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your account to continue watching</p>
+
+        <form v-on:submit.prevent="handleSubmit" class="mt-4">
+          <div class="mb-4">
+            <label for="userEmail" class="form-label">Email Address</label>
+            <input type="text" class="form-control" id="userEmail" placeholder="you@example.com" v-model="email" />
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" placeholder="••••••••" v-model="password">
+          </div>
+          <div class="d-grid mt-5">
+            <button type="submit" class="btn btn-primary btn-block btn-auth" v-if="isEnabled">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+            <button type="submit" class="btn btn-primary btn-block btn-auth" disabled v-else>
+              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+          </div>
+        </form>
+
+        <p class="auth-footer-text mt-4">
+          Don't have an account?
+          <router-link to="/register" class="auth-link">Create one free</router-link>
+        </p>
+
+      </div>
     </div>
-
-
+  </div>
 </template>
+
+<style scoped>
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--c-bg);
+  overflow: hidden;
+}
+
+.auth-glow {
+  position: fixed;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(229,9,20,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.auth-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 48px 44px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  animation: fadeUp 0.5s ease both;
+}
+
+.auth-logo {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+  color: var(--c-white) !important;
+  text-align: center;
+  margin-bottom: 8px !important;
+}
+
+.auth-subtitle {
+  color: var(--c-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+.btn-auth {
+  padding: 13px !important;
+  font-size: 1rem !important;
+  letter-spacing: 0.3px !important;
+}
+
+.auth-footer-text {
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 0.87rem;
+}
+
+.auth-link {
+  color: var(--c-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover { text-decoration: underline; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>

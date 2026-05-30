@@ -76,47 +76,120 @@
     }
 });
 </script>
+
 <template>
-  <div class="container-fluid">
-		<h1 class="my-5 pt-3 text-primary text-center">
-			Register Page
-		</h1>
-		<div class="row d-flex justify-content-center">
-			<div class="col-md-5 mx-auto">
-			<form id="registercard" v-on:submit="handleSubmit">
- 				<div class="mb-3">
-					<label for="emailInput" class="form-label">
-						Email Address
-					</label>
-					<input type="email" placeholder="Enter your email address" class="form-control" id="emailInput" v-model="email">
-				</div>
-				 <div class="mb-3">
-					<label for="passwordInput" class="form-label">
-						Password
-					</label>
-					<input type="password" placeholder="Enter your password" class="form-control" id="passwordInput" v-model="password">
-				</div>
+  <div class="auth-page">
+    <div class="auth-glow"></div>
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 70px); padding-top: 70px;">
+      <div class="auth-card">
 
-				<div class="mb-3">
-					<label for="cpasswordInput" class="form-label">
-						Verify Password
-					</label>
-					<input type="password" placeholder="Verify your password" class="form-control" id="cpasswordInput" v-model="confirmPassword">
-				</div>
+        <div class="auth-logo mb-4">🎬</div>
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-subtitle">Join 101 Movies and start streaming today</p>
 
-				<div class="d-grid mt-5">
-					<button type="submit" class="btn btn-primary btn-block" v-if="isEnabled">Submit</button>
-					<button type="submit" class="btn btn-danger btn-block" disabled v-else>Submit</button>
-				</div>
-			</form>
-			</div>
-		</div>
-	</div>
+        <form id="registercard" v-on:submit="handleSubmit" class="mt-4" style="background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important;">
+          <div class="mb-4">
+            <label for="emailInput" class="form-label">Email Address</label>
+            <input type="email" placeholder="you@example.com" class="form-control" id="emailInput" v-model="email">
+          </div>
+          <div class="mb-4">
+            <label for="passwordInput" class="form-label">Password</label>
+            <input type="password" placeholder="Create a password" class="form-control" id="passwordInput" v-model="password">
+          </div>
+          <div class="mb-4">
+            <label for="cpasswordInput" class="form-label">Confirm Password</label>
+            <input type="password" placeholder="Confirm your password" class="form-control" id="cpasswordInput" v-model="confirmPassword">
+          </div>
+
+          <div class="d-grid mt-5">
+            <button type="submit" class="btn btn-primary btn-block btn-auth" v-if="isEnabled">
+              <i class="bi bi-person-plus me-2"></i>Create Account
+            </button>
+            <button type="submit" class="btn btn-primary btn-block btn-auth" disabled v-else>
+              <i class="bi bi-person-plus me-2"></i>Create Account
+            </button>
+          </div>
+        </form>
+
+        <p class="auth-footer-text mt-4">
+          Already have an account?
+          <router-link to="/login" class="auth-link">Sign in</router-link>
+        </p>
+
+      </div>
+    </div>
+  </div>
 </template>
-<style>
-	
-	input::placeholder {
-  color: #c2c6d6 !important;      /* Adjust hex for preferred grey */
-  opacity: 0.5;    /* Further dims the text (0 to 1) */
+
+<style scoped>
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--c-bg);
+  overflow: hidden;
+}
+
+.auth-glow {
+  position: fixed;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(229,9,20,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.auth-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 48px 44px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  animation: fadeUp 0.5s ease both;
+}
+
+.auth-logo {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+  color: var(--c-white) !important;
+  text-align: center;
+  margin-bottom: 8px !important;
+}
+
+.auth-subtitle {
+  color: var(--c-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+.btn-auth {
+  padding: 13px !important;
+  font-size: 1rem !important;
+}
+
+.auth-footer-text {
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 0.87rem;
+}
+
+.auth-link {
+  color: var(--c-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover { text-decoration: underline; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 </style>

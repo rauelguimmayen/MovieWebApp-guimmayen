@@ -15,6 +15,7 @@ import HomePage from './pages/HomePage.vue';
 import Movies from './pages/Movies.vue';
 import AddMovie from './pages/AddMovie.vue';
 import MovieDetails from './pages/MovieDetails.vue';
+import ErrorPage from './pages/ErrorPage.vue';
 const router = createRouter({
         history: createWebHistory(),
         routes: [
@@ -57,14 +58,11 @@ const router = createRouter({
                         path: '/movie/:id',
                         name: 'MovieDetails',
                         component: MovieDetails
+                },
+                {
+                        path: '/:pathMatch(.*)*',
+                        component: ErrorPage
                 }
-
-
-
-                // {
-                //         path: "/:catchAll(.*)",
-                //         component: ErrorPage,
-                // }
 
         ]
 })

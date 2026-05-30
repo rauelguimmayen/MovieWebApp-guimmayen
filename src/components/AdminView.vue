@@ -69,35 +69,38 @@
         </div>
       </div>
     </div>
-    <table class="table table-striped border">
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered align-middle">
         <thead>
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Director</th>
-                <th>Year</th>
-                <th>Description</th>
-                <th>Genre</th>
-                <th colspan="3">Actions</th>
-            </tr>
+          <tr>
+            <th class="text-nowrap">ID</th>
+            <th class="text-nowrap">Title</th>
+            <th class="text-nowrap">Director</th>
+            <th class="text-nowrap">Year</th>
+            <th>Description</th>
+            <th class="text-nowrap">Genre</th>
+            <th colspan="2" class="text-nowrap">Actions</th>
+          </tr>
         </thead>
+
         <tbody>
-            <tr v-for="movie in moviesData" :key="movie._id">
-                <td>{{ movie._id }}</td>
-                <td>{{ movie.title }}</td>
-                <td>{{ movie.director }}</td>
-                <td>{{ movie.year }}</td>
-                <td>{{ movie.description }}</td>
-                <td>{{ movie.genre }}</td>
-                <td>
-                    <button class="btn btn-primary" @click="openEditModal(movie)">Edit</button>
-                </td>
-                <td>
-                 <button class="btn btn-danger" @click="confirmDelete(movie)">Delete</button>
-                </td>
-            </tr>
+          <tr id="adminmovietable" v-for="movie in moviesData" :key="movie._id">
+            <td class="text-nowrap">{{ movie._id }}</td>
+            <td>{{ movie.title }}</td>
+            <td>{{ movie.director }}</td>
+            <td class="text-nowrap">{{ movie.year }}</td>
+            <td style="min-width: 220px">{{ movie.description }}</td>
+            <td class="text-nowrap">{{ movie.genre }}</td>
+            <td class="text-nowrap">
+              <button class="btn btn-primary btn-sm" @click="openEditModal(movie)">Edit</button>
+            </td>
+            <td class="text-nowrap">
+              <button class="btn btn-danger btn-sm" @click="confirmDelete(movie)">Delete</button>
+            </td>
+          </tr>
         </tbody>
-    </table>
+      </table>
+    </div>
     </div>
 </template>
 
